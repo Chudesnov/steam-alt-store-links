@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node store/build.mjs
+      - run: node userscript/build.mjs
+      # Unpacked folders, so that one unzip is enough to load them.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chrome-and-extendium
+          path: dist/chrome
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firefox
+          path: dist/firefox
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          path: userscript/steam-alt-store-links.user.js
+          archive: false
+          if-no-files-found: error
