@@ -17,7 +17,7 @@ Clone or download this repository first.
 
 ## How it works
 
-`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If neither store sells the game, there is no card; errors go to the page's console.
+`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If neither store sells the game or Steam says that it is in your Steam Family, there is no card; errors go to the page's console.
 
 ZOOM Platform publishes neither Steam IDs nor an open search, so `zoom-games.js` lists the Steam games it sells. Only the price is requested live. Run `node update-zoom-games.mjs` now and then to pick up new games (about 2 minutes); pairs it isn't sure about are printed instead of added.
 
@@ -26,6 +26,28 @@ ZOOM Platform publishes neither Steam IDs nor an open search, so `zoom-games.js`
 `store/build.mjs` builds the packages for the Chrome Web Store and Firefox Add-ons; [store/listing.md](store/listing.md) has the texts for their pages.
 
 Some games are missed when GOG sells them under another name, such as BioShock (BioShock Remastered).
+
+## For other extensions and scripts
+
+If your extension or script knows the user's GOG library, it can hide the cards for games they or their family already have there. This hides the ZOOM Platform card too, because the user already has a DRM-free copy. Set the `data-gog-owned` attribute on the page's `<html>` element:
+
+| Value | Cards |
+|---|---|
+| `checking` | wait until the value changes |
+| `yes` | not shown |
+| anything else, or no attribute | shown |
+
+```js
+const root = document.documentElement;
+root.setAttribute('data-gog-owned', 'checking');
+try {
+  if (await isInGogLibrary()) root.setAttribute('data-gog-owned', 'yes');
+} finally {
+  if (root.getAttribute('data-gog-owned') === 'checking') root.removeAttribute('data-gog-owned');
+}
+```
+
+Set `checking` as early as you can: a card that is already on the page stays there. Always replace or remove it, also after an error, because the cards wait without a time limit.
 
 ## Privacy
 

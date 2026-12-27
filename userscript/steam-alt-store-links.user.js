@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Alt Store Links for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
-// @version         1.2.0
+// @version         1.4.0
 // @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG or ZOOM Platform.
 // @description:ru  Показывает на странице игры в Steam цену и ссылку, если игра продаётся без DRM на GOG или ZOOM Platform.
 // @match           https://store.steampowered.com/app/*
@@ -726,9 +726,30 @@ function createCard(store, { title, url, currency, basePrice, finalPrice }) {
   return card;
 }
 
+/**
+ * Whether another extension or script says that the user already has the game on GOG.
+ * The contract is described in README.md.
+ */
+async function isOwnedOnGog() {
+  const root = document.documentElement;
+  const mark = () => root.getAttribute('data-gog-owned');
+  if (mark() === 'checking') {
+    await new Promise((resolve) => {
+      new MutationObserver((_, observer) => {
+        if (mark() === 'checking') return;
+        observer.disconnect();
+        resolve();
+      }).observe(root, { attributeFilter: ['data-gog-owned'] });
+    });
+  }
+  return mark() === 'yes';
+}
+
 async function main() {
   const purchaseArea = document.querySelector('#game_area_purchase');
   if (!purchaseArea) return;
+  // Steam's "A member of your Steam Family already owns this game".
+  if (document.querySelector('.game_purchase_area_owned_by_family')) return;
   const appId = location.pathname.split('/')[2];
   const config = document.querySelector('#application_config');
   const countryCode = JSON.parse(config.dataset.config).COUNTRY;
@@ -736,7 +757,9 @@ async function main() {
   const showOffer = async (store, params, insert) => {
     const { offer, error } = await chrome.runtime.sendMessage({ store, ...params });
     if (error) throw error;
-    if (offer) insert(createCard(store, offer));
+    // Wait before the card is shown, so that it doesn't appear just to go away.
+    // A DRM-free copy from GOG makes the ZOOM Platform offer pointless too.
+    if (offer && !(await isOwnedOnGog())) insert(createCard(store, offer));
   };
 
   const zoomSlug = ZOOM_GAMES[appId];
@@ -752,7 +775,7 @@ async function main() {
   for (const { reason } of results) if (reason) console.error('Alt Store Links for Steam:', reason);
 }
 
-main();
+main().catch((error) => console.error('Alt Store Links for Steam:', error));
 
 const style = document.createElement('style');
 style.textContent = `
