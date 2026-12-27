@@ -2,8 +2,8 @@
 // @name            DRM-free on GOG for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
 // @version         {version}
-// @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.
-// @description:ru  Показывает на странице игры в Steam цену и ссылку, если игра продаётся на GOG без DRM.
+// @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG or ZOOM Platform.
+// @description:ru  Показывает на странице игры в Steam цену и ссылку, если игра продаётся без DRM на GOG или ZOOM Platform.
 // @match           https://store.steampowered.com/app/*
 // @inject-into     content
 // @noframes
@@ -11,6 +11,7 @@
 // @connect         gamesdb.gog.com
 // @connect         catalog.gog.com
 // @connect         api.gog.com
+// @connect         www.zoom-platform.com
 // @updateURL       https://raw.githubusercontent.com/Chudesnov/steam-alt-store-links/main/userscript/steam-alt-store-links.user.js
 // @downloadURL     https://raw.githubusercontent.com/Chudesnov/steam-alt-store-links/main/userscript/steam-alt-store-links.user.js
 // ==/UserScript==

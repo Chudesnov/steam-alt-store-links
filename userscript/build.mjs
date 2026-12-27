@@ -7,6 +7,7 @@ const script = `${read('header.js').replace('{version}', JSON.parse(read('../man
 (() => {
 ${read('shim.js')}
 ${read('../background.js')}
+${read('../zoom-games.js')}
 ${read('../content.js')}
 const style = document.createElement('style');
 style.textContent = \`

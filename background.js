@@ -1,4 +1,4 @@
-// GOG's APIs don't allow requests from Steam pages, so they are made here.
+// The stores' APIs don't allow requests from Steam pages, so they are made here.
 
 async function getJson(url, params = {}) {
   const response = await fetch(`${url}?${new URLSearchParams(params)}`, { credentials: 'omit' });
@@ -10,7 +10,7 @@ async function getJson(url, params = {}) {
 const normalize = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 /** The GOG product for a Steam app, or null if GOG doesn't sell it. */
-async function findOffer({ appId, countryCode }) {
+async function findGogOffer({ appId, countryCode }) {
   const steam = await getJson(`https://gamesdb.gog.com/platforms/steam/external_releases/${appId}`);
   if (steam?.type !== 'game') return null;
   const gogIds = steam.game.releases.filter((r) => r.platform_id === 'gog').map((r) => r.external_id);
@@ -43,8 +43,24 @@ async function findOffer({ appId, countryCode }) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  findOffer(message).then(
+/** The price of a ZOOM Platform product, or null if it isn't on sale. All prices there are in USD. */
+async function findZoomOffer({ slug }) {
+  const response = await getJson(`https://www.zoom-platform.com/public/product/${slug}`);
+  if (!response?.product.sales_allowed || response.product.coming_soon) return null;
+  const { name, price, onsale, sale_price } = response.product;
+  return {
+    title: name,
+    url: `https://www.zoom-platform.com/product/${slug}`,
+    currency: 'USD',
+    basePrice: price,
+    finalPrice: onsale ? sale_price : price,
+  };
+}
+
+const FINDERS = { gog: findGogOffer, zoom: findZoomOffer };
+
+chrome.runtime.onMessage.addListener(({ store, ...params }, sender, sendResponse) => {
+  FINDERS[store](params).then(
     (offer) => sendResponse({ offer }),
     (error) => sendResponse({ error: String(error) }),
   );
