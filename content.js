@@ -62,8 +62,11 @@ async function isOwnedOnGog() {
 async function main() {
   const purchaseArea = document.querySelector('#game_area_purchase');
   if (!purchaseArea) return;
+  const { hideOwned, hideFamily } = await chrome.storage.local.get({ hideOwned: true, hideFamily: true });
+  // Steam's "<game> is already in your Steam library".
+  if (hideOwned && document.querySelector('.game_area_already_owned .already_in_library')) return;
   // Steam's "A member of your Steam Family already owns this game".
-  if (document.querySelector('.game_purchase_area_owned_by_family')) return;
+  if (hideFamily && document.querySelector('.game_purchase_area_owned_by_family')) return;
   const appId = location.pathname.split('/')[2];
   const config = document.querySelector('#application_config');
   const countryCode = JSON.parse(config.dataset.config).COUNTRY;
