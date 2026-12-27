@@ -1,4 +1,4 @@
-# DRM-free on GOG for Steam
+# Alt Store Links for Steam
 
 A browser extension for Chrome and Firefox. If a game is also sold on GOG, its Steam store page gets a card with the GOG price, discount and link.
 
@@ -24,6 +24,28 @@ Clone or download this repository first.
 `store/build.mjs` builds the packages for the Chrome Web Store and Firefox Add-ons; [store/listing.md](store/listing.md) has the texts for their pages.
 
 Some games are missed when GOG sells them under another name, such as BioShock (BioShock Remastered).
+
+## For other extensions and scripts
+
+If your extension or script knows the user's GOG library, it can hide the GOG card for games they already have. Set the `data-gog-owned` attribute on the page's `<html>` element:
+
+| Value | GOG card |
+|---|---|
+| `checking` | waits until the value changes |
+| `yes` | not shown |
+| anything else, or no attribute | shown |
+
+```js
+const root = document.documentElement;
+root.setAttribute('data-gog-owned', 'checking');
+try {
+  if (await isInGogLibrary()) root.setAttribute('data-gog-owned', 'yes');
+} finally {
+  if (root.getAttribute('data-gog-owned') === 'checking') root.removeAttribute('data-gog-owned');
+}
+```
+
+Set `checking` as early as you can: a card that is already on the page stays there. Always replace or remove it, also after an error, because the card waits without a time limit.
 
 ## Privacy
 

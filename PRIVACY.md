@@ -1,6 +1,6 @@
 # Privacy policy
 
-This policy covers the "DRM-free on GOG for Steam" browser extension and userscript.
+This policy covers the "Alt Store Links for Steam" browser extension and userscript.
 
 ## What is sent
 

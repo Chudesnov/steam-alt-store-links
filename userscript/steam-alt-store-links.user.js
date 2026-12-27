@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name            DRM-free on GOG for Steam
+// @name            Alt Store Links for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
-// @version         1.1.0
+// @version         1.3.0
 // @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.
 // @description:ru  Показывает на странице игры в Steam цену и ссылку, если игра продаётся на GOG без DRM.
 // @match           https://store.steampowered.com/app/*
@@ -140,6 +140,25 @@ function createCard({ title, url, currency, basePrice, finalPrice }) {
   return card;
 }
 
+/**
+ * Whether another extension or script says that the user already has the game on GOG.
+ * The contract is described in README.md.
+ */
+async function isOwnedOnGog() {
+  const root = document.documentElement;
+  const mark = () => root.getAttribute('data-gog-owned');
+  if (mark() === 'checking') {
+    await new Promise((resolve) => {
+      new MutationObserver((_, observer) => {
+        if (mark() === 'checking') return;
+        observer.disconnect();
+        resolve();
+      }).observe(root, { attributeFilter: ['data-gog-owned'] });
+    });
+  }
+  return mark() === 'yes';
+}
+
 async function main() {
   const purchaseArea = document.querySelector('#game_area_purchase');
   if (!purchaseArea) return;
@@ -149,10 +168,11 @@ async function main() {
 
   const { offer, error } = await chrome.runtime.sendMessage({ appId, countryCode });
   if (error) throw error;
-  if (offer) purchaseArea.prepend(createCard(offer));
+  // Wait before the card is shown, so that it doesn't appear just to go away.
+  if (offer && !(await isOwnedOnGog())) purchaseArea.prepend(createCard(offer));
 }
 
-main().catch((error) => console.error('DRM-free on GOG:', error));
+main().catch((error) => console.error('Alt Store Links for Steam:', error));
 
 const style = document.createElement('style');
 style.textContent = `
