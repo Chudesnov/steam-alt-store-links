@@ -17,7 +17,7 @@ Clone or download this repository first.
 
 ## How it works
 
-`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If GOG doesn't sell the game, there is no card; errors go to the page's console.
+`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If GOG doesn't sell the game or Steam says that it is in your Steam Family, there is no card; errors go to the page's console.
 
 `userscript/build.mjs` joins the same files into a userscript. Run `node userscript/build.mjs` after changing them and commit the result.
 
@@ -27,7 +27,7 @@ Some games are missed when GOG sells them under another name, such as BioShock (
 
 ## For other extensions and scripts
 
-If your extension or script knows the user's GOG library, it can hide the GOG card for games they already have. Set the `data-gog-owned` attribute on the page's `<html>` element:
+If your extension or script knows the user's GOG library, it can hide the GOG card for games they or their family already have. Set the `data-gog-owned` attribute on the page's `<html>` element:
 
 | Value | GOG card |
 |---|---|

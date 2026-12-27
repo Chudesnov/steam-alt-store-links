@@ -162,6 +162,8 @@ async function isOwnedOnGog() {
 async function main() {
   const purchaseArea = document.querySelector('#game_area_purchase');
   if (!purchaseArea) return;
+  // Steam's "A member of your Steam Family already owns this game".
+  if (document.querySelector('.game_purchase_area_owned_by_family')) return;
   const appId = location.pathname.split('/')[2];
   const config = document.querySelector('#application_config');
   const countryCode = JSON.parse(config.dataset.config).COUNTRY;
