@@ -1,4 +1,4 @@
-# DRM-free on GOG for Steam
+# Alt Store Links for Steam
 
 A browser extension for Chrome and Firefox. If a game is also sold on GOG or [ZOOM Platform](https://www.zoom-platform.com), its Steam store page gets a card for each store with the price, discount and link.
 
@@ -17,7 +17,7 @@ Clone or download this repository first.
 
 ## How it works
 
-`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If GOG doesn't sell the game, there is no card; errors go to the page's console.
+`content.js` reads the app ID and country from the Steam page. `background.js` finds the game in GOG's public but undocumented APIs. If neither store sells the game, there is no card; errors go to the page's console.
 
 ZOOM Platform publishes neither Steam IDs nor an open search, so `zoom-games.js` lists the Steam games it sells. Only the price is requested live. Run `node update-zoom-games.mjs` now and then to pick up new games (about 2 minutes); pairs it isn't sure about are printed instead of added.
 

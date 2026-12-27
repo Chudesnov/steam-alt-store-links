@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name            DRM-free on GOG for Steam
+// @name            Alt Store Links for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
 // @version         1.2.0
 // @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG or ZOOM Platform.
@@ -749,7 +749,7 @@ async function main() {
         else purchaseArea.prepend(card);
       }),
   ]);
-  for (const { reason } of results) if (reason) console.error('Alternative stores for Steam:', reason);
+  for (const { reason } of results) if (reason) console.error('Alt Store Links for Steam:', reason);
 }
 
 main();

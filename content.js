@@ -65,7 +65,7 @@ async function main() {
         else purchaseArea.prepend(card);
       }),
   ]);
-  for (const { reason } of results) if (reason) console.error('Alternative stores for Steam:', reason);
+  for (const { reason } of results) if (reason) console.error('Alt Store Links for Steam:', reason);
 }
 
 main();
