@@ -1,28 +1,44 @@
-/* Laid out like Steam's own "Buy <game>" box, in GOG's purple. */
 .gog-card {
+  --card-background: linear-gradient(-60deg, rgba(178, 74, 190, 0.6) 5%, rgba(86, 36, 94, 0.6) 95%);
+  --flag-background: linear-gradient(to right, #c65bd0 5%, #7b237f 60%);
+  --discount-background: #8b3695;
+  --button-background: linear-gradient(#a637ae 5%, #7f2a87 95%);
+  --button-hover-background: linear-gradient(#c04fc8 5%, #9a3aa3 95%);
+}
+
+.zoom-card {
+  --card-background: linear-gradient(-60deg, rgba(94, 87, 233, 0.6) 5%, rgba(39, 36, 110, 0.6) 95%);
+  --flag-background: linear-gradient(to right, #8a84ff 5%, #3f39b8 60%);
+  --discount-background: #4a44c4;
+  --button-background: linear-gradient(#5e57e9 5%, #4640b8 95%);
+  --button-hover-background: linear-gradient(#7a74f5 5%, #5a53d6 95%);
+}
+
+/* Laid out like Steam's own "Buy <game>" box, in the other store's colors. */
+.alt-store-card {
   position: relative;
   margin-bottom: 32px;
   padding: 16px;
   border-radius: 4px;
-  background: linear-gradient(-60deg, rgba(178, 74, 190, 0.6) 5%, rgba(86, 36, 94, 0.6) 95%);
+  background: var(--card-background);
   color: #fff;
   font: 21px/24px "Motiva Sans", sans-serif;
 }
 
 /* Like Steam's "In library" label. */
-.gog-card-flag {
+.alt-store-card-flag {
   position: absolute;
   top: -9px;
   left: -6px;
   padding: 0 6px;
-  background: linear-gradient(to right, #c65bd0 5%, #7b237f 60%);
+  background: var(--flag-background);
   box-shadow: 1px 1px 2px #000;
   font-size: 10px;
   line-height: 18px;
   text-transform: uppercase;
 }
 
-.gog-card-bar {
+.alt-store-card-bar {
   display: flex;
   flex-wrap: wrap; /* for phones */
   gap: 0 8px;
@@ -36,31 +52,31 @@
   white-space: nowrap;
 }
 
-.gog-card-discount {
+.alt-store-card-discount {
   padding: 0 6px;
-  background: #8b3695;
+  background: var(--discount-background);
   font-size: 18px;
 }
 
-.gog-card-base-price {
+.alt-store-card-base-price {
   color: #8b929a;
   font-size: 12px;
 }
 
-.gog-card-price:first-child {
+.alt-store-card-price:first-child {
   padding-left: 8px;
 }
 
-.gog-card a.gog-card-link {
+.alt-store-card a.alt-store-card-link {
   flex-grow: 1;
   padding: 0 15px;
   border-radius: 1px;
-  background: linear-gradient(#a637ae 5%, #7f2a87 95%);
+  background: var(--button-background);
   color: #fff;
   font-size: 15px;
   text-align: center;
 }
 
-.gog-card a.gog-card-link:hover {
-  background: linear-gradient(#c04fc8 5%, #9a3aa3 95%);
+.alt-store-card a.alt-store-card-link:hover {
+  background: var(--button-hover-background);
 }

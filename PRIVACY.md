@@ -9,11 +9,13 @@ When you open a game's page on store.steampowered.com, the extension asks GOG (g
 - the game's Steam ID and title, which tell GOG which game page you opened;
 - the country of your Steam store, to get the right price.
 
-They are sent over HTTPS and without cookies. As with any request, GOG also sees your IP address and browser version. GOG handles this data under [its own privacy policy](https://support.gog.com/hc/en-us/articles/212632109-Privacy-Policy).
+If the game is in the extension's built-in list of games sold on ZOOM Platform, the extension also requests that game's price from ZOOM Platform (www.zoom-platform.com). This request contains only the game's address on ZOOM Platform, which tells it which game page you opened.
+
+All requests are sent over HTTPS and without cookies. As with any request, the stores also see your IP address and browser version. They handle this data under their own privacy policies: [GOG](https://support.gog.com/hc/en-us/articles/212632109-Privacy-Policy), [ZOOM Platform](https://www.zoom-platform.com/privacy).
 
 ## What isn't
 
-The extension doesn't store any data, has no analytics or ads and doesn't send anything to its developer or to anyone other than GOG. It doesn't run on other sites and doesn't read your Steam account. If the page says that the game is in your Steam Family, GOG isn't asked about it.
+The extension doesn't store any data, has no analytics or ads and doesn't send anything to its developer or to anyone other than GOG and ZOOM Platform. It doesn't run on other sites and doesn't read your Steam account. If the page says that the game is in your Steam Family, neither store is asked about it.
 
 The use of information received by the extension adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
 

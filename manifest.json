@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Alt Store Links for Steam",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "icons": {
@@ -13,7 +13,8 @@
   "host_permissions": [
     "https://gamesdb.gog.com/*",
     "https://catalog.gog.com/*",
-    "https://api.gog.com/*"
+    "https://api.gog.com/*",
+    "https://www.zoom-platform.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -22,7 +23,7 @@
   "content_scripts": [
     {
       "matches": ["https://store.steampowered.com/app/*"],
-      "js": ["content.js"],
+      "js": ["zoom-games.js", "content.js"],
       "css": ["content.css"]
     }
   ],
