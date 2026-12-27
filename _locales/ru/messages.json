@@ -1,0 +1,5 @@
+{
+  "description": {
+    "message": "Показывает на странице игры в Steam цену и ссылку, если игра продаётся без DRM на GOG или ZOOM Platform."
+  }
+}

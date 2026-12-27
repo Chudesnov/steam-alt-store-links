@@ -23,11 +23,13 @@ ZOOM Platform publishes neither Steam IDs nor an open search, so `zoom-games.js`
 
 `userscript/build.mjs` joins the same files into a userscript. Run `node userscript/build.mjs` after changing them and commit the result.
 
+`store/build.mjs` builds the packages for the Chrome Web Store and Firefox Add-ons; [store/listing.md](store/listing.md) has the texts for their pages.
+
 Some games are missed when GOG sells them under another name, such as BioShock (BioShock Remastered).
 
 ## Privacy
 
-For each game page you open, the game's ID, its title and your store country are sent to GOG, without cookies. If the game is in the ZOOM Platform list, its page address there is requested from ZOOM Platform, also without cookies. Nothing is stored or sent anywhere else.
+For each game page you open, the game's ID, its title and your store country are sent to GOG, without cookies. If the game is in the ZOOM Platform list, its page address there is requested from ZOOM Platform, also without cookies. Nothing is stored or sent anywhere else. See the [privacy policy](PRIVACY.md).
 
 ## About
 
