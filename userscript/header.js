@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name            DRM-free on GOG for Steam
+// @name            Alt Store Links for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
 // @version         {version}
 // @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.
