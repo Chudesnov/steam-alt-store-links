@@ -13,7 +13,7 @@ They are sent over HTTPS and without cookies. As with any request, GOG also sees
 
 ## What isn't
 
-The extension doesn't store any data, has no analytics or ads and doesn't send anything to its developer or to anyone other than GOG. It doesn't run on other sites and doesn't read your Steam account. If the page says that the game is in your Steam Family, GOG isn't asked about it.
+The extension doesn't store any data, has no analytics or ads and doesn't send anything to its developer or to anyone other than GOG. It doesn't run on other sites and doesn't read your Steam account. If the page says that the game is in your Steam Family, GOG isn't asked about it. Another extension or script can mark the page to say that you already have the game on GOG. Both signs are only used to hide the card and aren't sent anywhere.
 
 The use of information received by the extension adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
 
