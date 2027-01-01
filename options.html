@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Alt Store Links for Steam</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { min-width: 300px; margin: 16px; font: 14px/20px system-ui, sans-serif; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 8px; }
+  label { display: flex; gap: 8px; margin-top: 8px; }
+</style>
+<fieldset>
+  <legend data-text="hideCard"></legend>
+  <label><input type="checkbox" name="hideOwned"><span data-text="inLibrary"></span></label>
+  <label><input type="checkbox" name="hideFamily"><span data-text="inFamily"></span></label>
+</fieldset>
+<script src="options.js"></script>

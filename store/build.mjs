@@ -18,7 +18,7 @@ rmSync('dist', { recursive: true, force: true });
 for (const [browser, manifest] of Object.entries(manifests)) {
   const dir = `dist/${browser}`;
   mkdirSync(dir, { recursive: true });
-  for (const path of ['_locales', 'icons', 'background.js', 'content.css', 'content.js']) {
+  for (const path of ['_locales', 'icons', 'background.js', 'content.css', 'content.js', 'options.html', 'options.js']) {
     cpSync(path, `${dir}/${path}`, { recursive: true });
   }
   writeFileSync(`${dir}/manifest.json`, JSON.stringify(manifest, null, 2));

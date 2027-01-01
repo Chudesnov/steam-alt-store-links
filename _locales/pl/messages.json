@@ -1,5 +1,14 @@
 {
   "description": {
     "message": "Pokazuje na stronie gry w Steam cenę i link, jeśli gra jest też sprzedawana bez DRM na GOG."
+  },
+  "hideCard": {
+    "message": "Nie pokazuj karty GOG dla gier"
+  },
+  "inLibrary": {
+    "message": "z mojej biblioteki Steam"
+  },
+  "inFamily": {
+    "message": "z mojej Rodziny Steam"
   }
 }

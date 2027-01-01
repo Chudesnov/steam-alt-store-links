@@ -23,4 +23,6 @@ const chrome = {
     onMessage: { addListener: (callback) => (listener = callback) },
     sendMessage: (message) => new Promise((resolve) => listener(message, null, resolve)),
   },
+  // The userscript has no settings page, so it always uses the defaults.
+  storage: { local: { get: async (defaults) => defaults } },
 };

@@ -1,5 +1,14 @@
 {
   "description": {
     "message": "如果游戏也在 GOG 上以无 DRM 版本出售，则在 Steam 商店页面显示其价格和链接。"
+  },
+  "hideCard": {
+    "message": "不为以下游戏显示 GOG 卡片"
+  },
+  "inLibrary": {
+    "message": "我的 Steam 库中的游戏"
+  },
+  "inFamily": {
+    "message": "我的 Steam 家庭中的游戏"
   }
 }

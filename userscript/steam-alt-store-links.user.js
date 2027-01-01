@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Alt Store Links for Steam
 // @namespace       https://github.com/Chudesnov/steam-alt-store-links
-// @version         1.3.0
+// @version         1.4.0
 // @description     Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.
 // @description:ru  Показывает на странице игры в Steam цену и ссылку, если игра продаётся на GOG без DRM.
 // @match           https://store.steampowered.com/app/*
@@ -43,6 +43,8 @@ const chrome = {
     onMessage: { addListener: (callback) => (listener = callback) },
     sendMessage: (message) => new Promise((resolve) => listener(message, null, resolve)),
   },
+  // The userscript has no settings page, so it always uses the defaults.
+  storage: { local: { get: async (defaults) => defaults } },
 };
 
 // GOG's APIs don't allow requests from Steam pages, so they are made here.
@@ -162,8 +164,11 @@ async function isOwnedOnGog() {
 async function main() {
   const purchaseArea = document.querySelector('#game_area_purchase');
   if (!purchaseArea) return;
+  const { hideOwned, hideFamily } = await chrome.storage.local.get({ hideOwned: true, hideFamily: true });
+  // Steam's "<game> is already in your Steam library".
+  if (hideOwned && document.querySelector('.game_area_already_owned .already_in_library')) return;
   // Steam's "A member of your Steam Family already owns this game".
-  if (document.querySelector('.game_purchase_area_owned_by_family')) return;
+  if (hideFamily && document.querySelector('.game_purchase_area_owned_by_family')) return;
   const appId = location.pathname.split('/')[2];
   const config = document.querySelector('#application_config');
   const countryCode = JSON.parse(config.dataset.config).COUNTRY;
