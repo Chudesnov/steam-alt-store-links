@@ -24,9 +24,21 @@ There is also no card for games in your Steam library or Steam Family. You can c
 
 `userscript/build.mjs` joins the same files into a userscript. Run `node userscript/build.mjs` after changing them and commit the result.
 
-`store/build.mjs` builds the packages for the Chrome Web Store and Firefox Add-ons; [store/listing.md](store/listing.md) has the texts for their pages.
-
 Some games are missed when GOG sells them under another name, such as BioShock (BioShock Remastered).
+
+## Build the store packages
+
+You need [Node.js](https://nodejs.org) 24 or later, with the npm it comes with, and internet access. Any operating system works, and there is nothing to install first. In the repository's folder, run:
+
+```sh
+node store/build.mjs
+```
+
+The results are in `dist`: the unpacked extensions in `dist/firefox` and `dist/chrome`, and the packages `dist/firefox-<version>.zip` and `dist/chrome-<version>.zip`.
+
+The script copies the extension's files unchanged and writes a `manifest.json` with only the keys each browser knows. Then it packs them with Mozilla's [web-ext](https://github.com/mozilla/web-ext) 10, which `npx` downloads. Nothing is minified.
+
+[store/listing.md](store/listing.md) has the texts for the store pages.
 
 ## For other extensions and scripts
 
