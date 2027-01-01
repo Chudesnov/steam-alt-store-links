@@ -6,7 +6,8 @@ Texts and answers for the Chrome Web Store and Firefox Add-ons (AMO) forms. The 
 
 1. Raise `version` in `manifest.json`, run `node userscript/build.mjs` and commit.
 2. Run `node store/build.mjs`.
-3. Upload `dist/chrome-<version>.zip` to the [Chrome Web Store](https://chrome.google.com/webstore/devconsole) and `dist/firefox-<version>.zip` to [AMO](https://addons.mozilla.org/developers/).
+3. Make the source archive for AMO from the same commit: `git archive --format=zip -o dist/source-<version>.zip HEAD`.
+4. Upload `dist/chrome-<version>.zip` to the [Chrome Web Store](https://chrome.google.com/webstore/devconsole) and `dist/firefox-<version>.zip` to [AMO](https://addons.mozilla.org/developers/).
 
 ## Both stores
 
@@ -30,8 +31,8 @@ Texts and answers for the Chrome Web Store and Firefox Add-ons (AMO) forms. The 
 - Distribution: on this site
 - Category: Shopping
 - License: MIT
-- Source code: not needed, nothing is minified or generated
-- Notes to reviewer: No account is needed. Open https://store.steampowered.com/app/413150/ and look for the purple card above Steam's "Buy Stardew Valley". Games GOG doesn't sell, such as https://store.steampowered.com/app/730/, get no card. There is also no card when Steam says that the game is in the user's Steam library or Steam Family (both can be changed in the settings), or when another extension or script marks the page with `data-gog-owned="yes"` (see README.md). The same source is used for Chrome; `store/build.mjs` in the repository only picks the manifest keys for each browser.
+- Source code: Yes, a script builds the package. Upload `dist/source-<version>.zip`; the build instructions for the reviewer are in `README.md`, under "Build the store packages".
+- Notes to reviewer: No account is needed. Open https://store.steampowered.com/app/413150/ and look for the purple card above Steam's "Buy Stardew Valley". Games GOG doesn't sell, such as https://store.steampowered.com/app/730/, get no card. There is also no card when Steam says that the game is in the user's Steam library or Steam Family (both can be changed in the settings), or when another extension or script marks the page with `data-gog-owned="yes"` (see README.md). To build the package from the attached source, run `node store/build.mjs` with Node.js 24 or later and internet access; the result is in `dist/firefox`. The script copies the extension's files unchanged and writes a `manifest.json` with only the keys Firefox knows. Nothing is minified.
 
 ## Description
 
